@@ -1,0 +1,19 @@
+<view class="login-container">
+  <view class="logo-area">
+    <view class="logo-tile">2048</view>
+    <text class="subtitle">挑战你的极限！</text>
+  </view>
+
+  <view class="desc">
+    <text>登录后可上传分数</text>
+    <text>与全服玩家一较高下</text>
+  </view>
+
+  <button
+    class="login-btn {{loading ? 'loading' : ''}}"
+    bindtap="handleLogin"
+    disabled="{{loading}}"
+  >
+    {{loading ? '登录中...' : '微信一键登录'}}
+  </button>
+</view>

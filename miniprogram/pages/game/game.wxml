@@ -1,0 +1,62 @@
+<view class="game-page">
+  <!-- 顶部分数区 -->
+  <view class="header">
+    <view class="title-box">
+      <text class="title">2048</text>
+    </view>
+    <view class="score-area">
+      <view class="score-box">
+        <text class="score-label">分数</text>
+        <text class="score-value">{{score}}</text>
+      </view>
+      <view class="score-box">
+        <text class="score-label">最高</text>
+        <text class="score-value">{{bestScore}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 操作按钮 -->
+  <view class="actions">
+    <button class="btn-new" bindtap="onNewGame">新游戏</button>
+    <button class="btn-rank" bindtap="onGoRank">排行榜</button>
+    <button class="btn-share" open-type="share">分享</button>
+  </view>
+
+  <!-- 游戏棋盘 -->
+  <view
+    class="board"
+    bindtouchstart="onTouchStart"
+    bindtouchend="onTouchEnd"
+  >
+    <view
+      wx:for="{{flatBoard}}"
+      wx:key="index"
+      class="tile"
+      style="background:{{item.bg}};color:{{item.color}};font-size:{{item.fontSize}};"
+    >
+      <text>{{item.display}}</text>
+    </view>
+  </view>
+
+  <!-- 游戏结束遮罩 -->
+  <view class="overlay" wx:if="{{gameOver}}">
+    <view class="overlay-box">
+      <text class="overlay-title">游戏结束</text>
+      <text class="overlay-score">得分：{{score}}</text>
+      <text class="overlay-hint" wx:if="{{uploading}}">正在上传分数...</text>
+      <button class="overlay-btn" bindtap="newGame">再来一局</button>
+      <button class="overlay-btn secondary" bindtap="onGoRank">查看排行榜</button>
+    </view>
+  </view>
+
+  <!-- 胜利遮罩 -->
+  <view class="overlay won" wx:if="{{gameWon}}">
+    <view class="overlay-box">
+      <text class="overlay-title">你赢了！</text>
+      <text class="overlay-score">得分：{{score}}</text>
+      <button class="overlay-btn" bindtap="continueGame">继续挑战</button>
+      <button class="overlay-btn secondary" bindtap="newGame">新游戏</button>
+    </view>
+  </view>
+</view>
