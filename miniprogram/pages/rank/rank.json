@@ -1,8 +1,0 @@
-{
-  "navigationBarTitleText": "排行榜",
-  "navigationBarBackgroundColor": "#f5a623",
-  "navigationBarTextStyle": "white",
-  "enablePullDownRefresh": true,
-  "onReachBottomDistance": 100,
-  "enableShareAppMessage": true
-}
